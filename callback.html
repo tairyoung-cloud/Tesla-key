@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>테슬라 인증 완료</title>
+  <style>
+    body{font-family:-apple-system,sans-serif;padding:24px;line-height:1.6;max-width:540px;margin:0 auto}
+    h1{font-size:22px;margin-bottom:12px}
+    .box{background:#f2f4f7;border-radius:12px;padding:14px;word-break:break-all;font-family:monospace;font-size:15px}
+    button{margin-top:14px;width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#111;color:#fff}
+  </style>
+</head>
+<body>
+  <h1>테슬라 인증 코드</h1>
+  <div class="box" id="code">코드를 읽는 중...</div>
+  <button id="copy">코드 복사하기</button>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const code = p.get('code') || p.get('error_description') || p.get('error') || '코드 없음';
+    document.getElementById('code').textContent = code;
+    document.getElementById('copy').onclick = () => {
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById('copy').textContent = '복사 완료! 채팅에 붙여 넣어 주세요';
+      });
+    };
+  </script>
+</body>
+</html>
