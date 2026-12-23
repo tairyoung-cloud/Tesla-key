@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>테슬라 연결 시작</title>
+  <style>
+    body{font-family:-apple-system,sans-serif;padding:24px;line-height:1.6;max-width:540px;margin:0 auto}
+    h1{font-size:22px;margin-bottom:8px}
+    p{font-size:15px;color:#444}
+    input{width:100%;box-sizing:border-box;padding:14px;font-size:15px;border:1px solid #ccc;border-radius:12px;margin-top:8px;font-family:monospace}
+    button{margin-top:14px;width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#111;color:#fff;cursor:pointer}
+    .note{font-size:13px;color:#666;margin-top:12px}
+  </style>
+</head>
+<body>
+  <h1>붕붕카 권한 허용</h1>
+  <p>테슬라 개발자 대시보드에서 <b>고객 ID</b> (36자리)를 아래에 붙여 넣고 버튼을 눌러 주세요.</p>
+  <input id="cid" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off">
+  <button id="go">테슬라 권한 허용 열기</button>
+  <div class="note">비밀번호나 Client Secret은 여기에 넣지 마세요. 고객 ID만 사용합니다.</div>
+  <script>
+    document.getElementById('go').onclick = () => {
+      const cid = document.getElementById('cid').value.trim();
+      if (cid.length < 30) {
+        alert('고객 ID(36자리)를 정확히 붙여 넣어 주세요.');
+        return;
+      }
+      const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: cid,
+        redirect_uri: 'https://tesla.winstech.kr/callback.html',
+        scope: 'openid offline_access vehicle_device_data vehicle_location vehicle_cmds',
+        state: 'winstech'
+      });
+      location.href = 'https://auth.tesla.com/oauth2/v3/authorize?' + params.toString();
+    };
+  </script>
+</body>
+</html>
